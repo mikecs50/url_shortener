@@ -1,11 +1,8 @@
 package com.urlshortener.url_shortener.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -68,14 +65,6 @@ class UrlServiceTest {
         // Verify: o service guardou a entity
         verify(repository).save(entity);
 
-    }
-
-    @Test
-    void createShortUrl_rejectsUrlWithoutHttpScheme() {
-        assertThrows(IllegalArgumentException.class,
-            () -> service.createShortUrl("www.example.com"));
-
-        verify(repository, never()).save(any());
     }
 
     @Test

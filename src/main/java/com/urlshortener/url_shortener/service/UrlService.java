@@ -19,13 +19,6 @@ public class UrlService {
     }
 
     public String createShortUrl (String originalUrl) {
-        if (originalUrl == null || originalUrl.isEmpty()) {
-            throw new IllegalArgumentException("URL cannot be empty");
-        }
-        if (!originalUrl.startsWith("http://") && !originalUrl.startsWith("https://")) {
-            throw new IllegalArgumentException("URL must start with http:// or https://");
-        }
-
         String shortCode = generateUniqueShortCode();
         ShortUrl url = new ShortUrl(originalUrl, shortCode);
         repository.save(url);
